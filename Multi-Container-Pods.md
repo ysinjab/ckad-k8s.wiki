@@ -65,7 +65,7 @@ Edit frontend.yaml and do the following two changes:
 
 ```
 
-For testing the solution run you can expose your service to port 8888 and run this command:
+For testing the solution you can expose your service to port 8888 and run this command:
 ```
 while :; do curl http://localhost:8888/?token=${RANDOM};  done;
 ```
