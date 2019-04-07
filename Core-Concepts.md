@@ -9,3 +9,5 @@
 Because you’re not supposed to group multiple processes into a single container, it’s
 obvious you need another higher-level construct that will allow you to bind containers
 together and manage them as a single unit. This is the reasoning behind pods.
+
+`kubectl explain pods`
