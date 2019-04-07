@@ -42,7 +42,9 @@ http {
 
 ```
 kubectl run frontend --image=tecnativa/tcp-proxy  --env="LISTEN=':80'" --env="TALK='localhost:8000'" -o yaml --dry-run > frontend.yaml
-
+```
+Edit frontend.yaml and do the following two changes:
+```
 # Then add this in the containers:
 ...
       - image: nginx
