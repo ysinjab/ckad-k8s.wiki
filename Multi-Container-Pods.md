@@ -1,5 +1,5 @@
 Coming soon!
 
-* ambassador - circuit breaker
+* ambassador - request splitter
 * sidecar - varnish web cache with nginx
 * adapter - promethus with postgres
