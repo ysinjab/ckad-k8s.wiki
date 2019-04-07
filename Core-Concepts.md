@@ -5,6 +5,7 @@
 * Hit a running pod
 * Logs of previous pod
 * Create a pod with remove and without remove
+* 
 
 Because you’re not supposed to group multiple processes into a single container, it’s
 obvious you need another higher-level construct that will allow you to bind containers
