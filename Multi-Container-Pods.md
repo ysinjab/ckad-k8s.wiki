@@ -2,4 +2,4 @@ Coming soon!
 
 * ambassador - circuit breaker
 * sidecar - varnish web cache with nginx
-* adapter
+* adapter - promethus with postgres
