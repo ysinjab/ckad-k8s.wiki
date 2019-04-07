@@ -1,5 +1,5 @@
 Coming soon!
 
 * ambassador - circuit breaker
-* sidecar
+* sidecar - varnish web cache with nginx
 * adapter
