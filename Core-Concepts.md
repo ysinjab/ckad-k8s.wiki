@@ -1,1 +1,1 @@
-`kubectl delete pod p`
+core
