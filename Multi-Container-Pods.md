@@ -45,7 +45,7 @@ kubectl run frontend --image=tecnativa/tcp-proxy  --env="LISTEN=':80'" --env="TA
 ```
 Edit frontend.yaml and do the following two changes:
 ```
-# Then add this in the containers:
+# add this in the containers:
 ...
       - image: nginx
         name: request-splitter
