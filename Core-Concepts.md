@@ -1,1 +1,1 @@
-- Core Concepts
+`kubectl delete pod p`
