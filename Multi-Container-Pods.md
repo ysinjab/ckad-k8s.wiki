@@ -1,5 +1,5 @@
 Coming soon!
 
-* ambassador
+* ambassador - circuit breaker
 * sidecar
 * adapter
