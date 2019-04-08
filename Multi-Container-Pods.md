@@ -72,6 +72,41 @@ while :; do curl http://localhost:8888/?token=${RANDOM};  done;
 ```
 
 ### Sidecar design pattern
+The role of the sidecar is to augment and improve the application container, often without the
+application container’s knowledge. I will add a varnish cache container in front of nginx in the same pod.
+
+```
+kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yaml
+```
+Edit the yaml by adding varnish as a side car container:
+
+```
+...
+spec:
+  containers:
+  - image: nginx
+    name: nginx
+    resources: {}
+  - env:
+    - name: BACKENDS
+      value: 127.0.0.1
+    - name: BACKENDS_PORT
+      value: "80"
+    - name: DNS_ENABLED
+      value: "true"
+    image: eeacms/varnish
+    name: cache
+    resources: {}
+...
+```
+
+Then apply and expose the pod:
+```
+kubectl apply -f nginx.yaml
+kubectl expose po nginx --port=6081 --target-port=6081 # default port of varnish
+kubectl run busybox --image=busybox --restart=Never --rm -i -- wget -qO- http://nginx:6081
+# the result of default home page of nginx will come from application container for the first time, but from cache for any subsequent requests
+```
 
 
 * Adapter design pattern - promethus with postgres
