@@ -7,6 +7,7 @@ One example of this design pattern is request splitter. Let's say your frontend 
 kubectl run backend-experiment  --image=hashicorp/http-echo -- -text="hello backend-experiment"
 # B1
 kubectl run backend --image=hashicorp/http-echo -- -text="hello backend"
+
 kubectl expose deploy backend-experiment --port=80 --target-port=5678
 kubectl expose deploy backend --port=80 --target-port=5678
 ```
