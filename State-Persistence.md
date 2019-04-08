@@ -1,6 +1,6 @@
 ### PersistentVolumeClaim
 
-Create pvc named "xpvc" with access mode ReadWriteOnce and resources 2 GB:
+Create PersistentVolumeClaim named "xpvc" with access mode ReadWriteOnce and resources 2 GB:
 ```
 nano pvc.yaml 
 
@@ -22,7 +22,7 @@ kubectl apply -f pvc.yaml
 
 ### PersistentVolume
 
-Create busybox pod that map /etc/xvolume to persistent volume using xpvc PersistentVolumeClaim and execute a command 'cp /etc/passwd /etc/xvolume/':
+Create busybox that run a command 'cp /etc/passwd /etc/xvolume/' pod. Map "/etc/xvolume" in the pod to persistent volume using the previous PersistentVolumeClaim "xpvc":
 ```
 kubectl run busybox1 --image=busybox --restart=Never -o yaml --dry-run -- /bin/sh -c 'cp /etc/passwd /etc/xvolume/'  > pod1.yam
 
