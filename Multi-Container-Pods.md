@@ -28,7 +28,7 @@ http {
     }
     split_clients $arg_token $appversion {
         50%     version_1a;
-        *     version_1b;
+        *       version_1b;
     }
 
     server {
