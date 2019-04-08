@@ -83,10 +83,30 @@ kubectl annotate po nginx1 nginx2 nginx3 description='My lovely nginx'
 kubectl annotate po nginx{1..3} description='My lovely nginx'
 
 ```
+To remove label or annotations just add "-" after the label or annotation name:
+```
+kubectl annotate po nginx description-
+kubectl label po nginx app-
+```
 
-3.3 -> 3.6 + 3.8
+### Delete all pods
+```
+kubectl delete po --all
+```
 
-* deployment with replica
+### Deployments
+To create a deployment using run command:
+```
+kubectl run nginx --image=nginx
+```
+Create nginx deployment with replica 3:
+```
+kubectl run nginx --image=nginx --replicas=3 
+```
+Create deployment with revisions history
+```
+kubectl run nginx --image=nginx --record
+```
 * change image + check status
 * change image to wrong image and rollback
 * pause and resume
