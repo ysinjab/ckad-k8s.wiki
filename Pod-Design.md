@@ -24,6 +24,48 @@ Update a label for a current pod:
 kubectl label po nginx env=dev --overwrite
 kubectl get po nginx -L env
 ```
+Create two pods with labels and let's do some selection:
+```
+kubectl run nginx2 --image=nginx --restart=Never --labels="app=frontend,env=dev"
+kubectl run nginx1 --image=nginx --restart=Never --labels="app=frontend,env=prod"
+```
+
+```
+# List all pods that has env=prod and app=frontend
+kubectl get po -l env=prod,app=frontend
+
+# List all pods that has app=frontend but not env=prod:
+kubectl get po -l env!=prod,app=frontend --show-labels
+
+# List all pods that has env either (dev) or prod:
+kubectl get po -l 'env in (dev, prod)'
+```
+Use label to schedule a pod on a specific node. Let's explain node selector (you can use nodename too if you like)
+```
+# I'm using minikube
+kubectl label node minikube gpu=false
+kubectl explain pod.spec | grep node
+```
+Edit the pod.yaml and add node selector:
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: nginx
+  name: nginx
+spec:
+  nodeSelector:
+    gpu: "false"
+  containers:
+  - image: nginx
+    name: nginx
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Never
+status: {}
+```
 
 
 3.3 -> 3.6 + 3.8
