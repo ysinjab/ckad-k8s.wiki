@@ -6,4 +6,4 @@ Welcome to the ckad-k8s wiki!
 * [State Persistence](https://github.com/ysinjab/ckad-k8s/wiki/State-Persistence)
 * [Configuration](https://github.com/ysinjab/ckad-k8s/wiki/Configuration)
 * [Observability](https://github.com/ysinjab/ckad-k8s/wiki/Observability)
-* [Services & Networkin](https://github.com/ysinjab/ckad-k8s/wiki/Services-&-Networking)
+* [Services & Networking](https://github.com/ysinjab/ckad-k8s/wiki/Services-&-Networking)
