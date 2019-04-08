@@ -66,7 +66,23 @@ spec:
   restartPolicy: Never
 status: {}
 ```
+Now annotations: They are similar to labels but they are not meant to hold identifying information, but they can hold large pieces of information. 
+```
+kubectl run nginx --image=nginx --restart=Never
+kubectl annotate po nginx description='My lovely nginx'
+kubectl describe po nginx | grep Annotations
+# Annotations:        description: My lovely nginx
+```
+You can annotate multiple pods (nginx1, nginx2, nginx3) by simply adding them together in the same command:
+```
+kubectl run nginx1 --image=nginx --restart=Never
+kubectl run nginx2 --image=nginx --restart=Never
+kubectl run nginx3 --image=nginx --restart=Never
+kubectl annotate po nginx1 nginx2 nginx3 description='My lovely nginx'
+# Or
+kubectl annotate po nginx{1..3} description='My lovely nginx'
 
+```
 
 3.3 -> 3.6 + 3.8
 
