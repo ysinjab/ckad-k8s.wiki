@@ -71,5 +71,7 @@ For testing the solution you can expose your service to port 8888 and run this c
 while :; do curl http://localhost:8888/?token=${RANDOM};  done;
 ```
 
-* Sidecar design pattern - varnish web cache with nginx
+### Sidecar design pattern
+
+
 * Adapter design pattern - promethus with postgres
