@@ -109,4 +109,35 @@ kubectl run busybox --image=busybox --restart=Never --rm -i -- wget -qO- http://
 ```
 
 
-* Adapter design pattern - promethus with postgres
+### Adapter design pattern
+In the adapter pattern, another container in the pod will be used to modify the interface of the application container. For example: you want to expose an endpoint '/metrics' that returns data in specific format that Prometheus system can understand. The following example will implement this to a PostgreSQL pod.
+
+```
+kubectl run postgresql --image=postgres --env='POSTGRES_PASSWORD=password' --restart=Never -o yaml --dry-run > postgresql.yaml
+```
+
+Then add exporter container that will expose the '/metrics' endpoint:
+```
+...
+spec:
+  containers:
+  - env:
+    - name: POSTGRES_PASSWORD
+      value: password
+    image: postgres
+    name: postgresql
+    resources: {}
+  - env:
+    - name: DATA_SOURCE_NAME
+      value: "postgresql://postgres:password@localhost:5432/postgres?sslmode=disable"
+    image: wrouesnel/postgres_exporter
+    name: prometheus-postgresql-exporter
+    resources: {}
+...
+```
+
+Then expose and call the endpoint:
+```
+kubectl expose po postgresql --port=9187 --name=db
+kubectl run busybox --image=busybox --restart=Never --rm -i -- wget -qO- http://db:9187/metrics
+```
